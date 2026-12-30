@@ -2,7 +2,7 @@
 import QtQuick
 import QtQuick.Window
 import Qt.labs.folderlistmodel
-import VitroShot
+import WaldrichShot
 
 // What to capture, and the last screenshots.
 Window {

@@ -42,7 +42,7 @@ static QString applicationName()
 
 static int fail(const QString &text)
 {
-    std::fprintf(stderr, "vitro-shot: %s\n", qPrintable(text));
+    std::fprintf(stderr, "waldrich-shot: %s\n", qPrintable(text));
     return 1;
 }
 
@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
         qputenv("QSG_RENDER_LOOP", "basic"); // the shapes are painted from what the window's thread changes
     QGuiApplication app(argc, argv);
     std::setlocale(LC_NUMERIC, "C");
-    app.setApplicationName(u"vitro-shot"_s);
+    app.setApplicationName(u"waldrich-shot"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
     app.setApplicationDisplayName(applicationName());
@@ -60,7 +60,7 @@ int main(int argc, char *argv[])
     app.setQuitOnLastWindowClosed(false);
 
     QTranslator translator;
-    if (translator.load(QLocale(), u"vitro-shot"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-shot"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     // The commands and options are those of Flameshot, so its shortcuts and scripts go on working.
@@ -157,6 +157,6 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(u"config"_s, Config::self());
     engine.setInitialProperties(capture ? QVariantMap() : QVariantMap{{u"settings"_s, command == u"config"_s}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("VitroShot", capture ? "Capture" : "Home");
+    engine.loadFromModule("WaldrichShot", capture ? "Capture" : "Home");
     return app.exec();
 }

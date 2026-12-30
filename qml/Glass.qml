@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
-import VitroShot
+import WaldrichShot
 
 // Glass over the picture. What is behind is blurred here, since the compositor doesn't see it.
 Item {

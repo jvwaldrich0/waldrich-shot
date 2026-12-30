@@ -2,17 +2,17 @@
 Type=Application
 Name=Screenshot
 @NAMES@
-GenericName=Vitro Shot
+GenericName=Screenshot
 Comment=Take, mark and share screenshots
 Comment[es]=Toma, marca y comparte capturas de pantalla
 Comment[pt]=Tire, marque e compartilhe capturas de tela
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-shot
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-shot
 Icon=@APP_ID@
 Terminal=false
 StartupNotify=false
-StartupWMClass=vitro-shot
+StartupWMClass=waldrich-shot
 Categories=Qt;KDE;Graphics;Utility;
-Keywords=screenshot;screen;capture;snipping;annotate;flameshot;spectacle;vitro;captura;tela;print;pantalla;recorte;
+Keywords=screenshot;screen;capture;snipping;annotate;flameshot;spectacle;waldrich;captura;tela;print;pantalla;recorte;
 X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2
 Actions=area;screen;full;
 
@@ -21,18 +21,18 @@ Name=Capture an area
 Name[es]=Capturar un área
 Name[pt]=Capturar uma área
 Icon=@APP_ID@
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-shot gui
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-shot gui
 
 [Desktop Action screen]
 Name=Copy the whole screen
 Name[es]=Copiar la pantalla completa
 Name[pt]=Copiar a tela inteira
 Icon=@APP_ID@
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-shot screen -c
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-shot screen -c
 
 [Desktop Action full]
 Name=Save all the screens
 Name[es]=Guardar todas las pantallas
 Name[pt]=Salvar todas as telas
 Icon=@APP_ID@
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-shot full
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-shot full

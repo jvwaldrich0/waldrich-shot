@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
-import VitroShot
+import WaldrichShot
 
 // One window over each screen, and what is done with the area at the end.
 QtObject {

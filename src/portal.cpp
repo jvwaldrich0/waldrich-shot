@@ -13,7 +13,7 @@ QVariantMap Portal::call(const QString &interface, const QString &method, const 
 {
     Portal portal;
     QDBusConnection bus = QDBusConnection::sessionBus();
-    const QString service = u"org.freedesktop.portal.Desktop"_s, token = u"vitro"_s + QUuid::createUuid().toString(QUuid::Id128);
+    const QString service = u"org.freedesktop.portal.Desktop"_s, token = u"waldrich"_s + QUuid::createUuid().toString(QUuid::Id128);
     const QString path = u"/org/freedesktop/portal/desktop/request/"_s + bus.baseService().mid(1).replace(u'.', u'_') + u'/' + token;
     bus.connect(service, path, u"org.freedesktop.portal.Request"_s, u"Response"_s, &portal, SLOT(answered(uint, QVariantMap)));
     options.insert(u"handle_token"_s, token);

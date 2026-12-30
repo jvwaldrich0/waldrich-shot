@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import QtQuick.Window
-import VitroShot
+import WaldrichShot
 
 // The picture of a screen, over it. Here the area is chosen and drawn on.
 Window {
