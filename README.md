@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Shot
+# Waldrich Screenshot
 
 **Screenshots in dark and light glass for KDE Plasma 6, with the tools and the keys of Flameshot.**
 
@@ -17,7 +17,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Calculator](https://github.com/jvwaldrich0/vitro-calculator) and [Vitro Disks](https://github.com/jvwaldrich0/vitro-disks). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Calculator](https://github.com/jvwaldrich0/waldrich-calculator) and [Waldrich Disks](https://github.com/jvwaldrich0/waldrich-disks). It works with any Plasma theme, and follows your colors and accent.
 
 - **Choose, draw and share in one place**: drag an area or, on X11, click a window. The tools appear next to it, wherever there is room.
 - **Everything stays editable**: click what you drew to move it, change its color or size, or remove it. Undo and redo everything.
@@ -32,8 +32,8 @@ You need Qt 6.9 or later, KWindowSystem 6, CMake and a C++20 compiler. On Arch L
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-tools kwindowsystem
-git clone https://github.com/jvwaldrich0/vitro-shot
-cd vitro-shot
+git clone https://github.com/jvwaldrich0/waldrich-shot
+cd waldrich-shot
 ./install.sh
 ```
 
@@ -42,7 +42,7 @@ It installs in `~/.local`, only for you. In the menu its name is the one of a sc
 To capture with a key, open System Settings → Keyboard → Shortcuts, add a command, and give it your key:
 
 ```sh
-~/.local/bin/vitro-shot gui
+~/.local/bin/waldrich-shot gui
 ```
 
 ## Keyboard
@@ -69,15 +69,15 @@ To capture with a key, open System Settings → Keyboard → Shortcuts, add a co
 ## Command line
 
 ```sh
-vitro-shot                          # the window, with the recent screenshots
-vitro-shot gui                      # choose an area
-vitro-shot gui -d 3000 -p ~/Pictures  # after 3 seconds, saving there
-vitro-shot gui -s -c                # copy as soon as the area is chosen
-vitro-shot screen -n 0 -c           # copy the first screen
-vitro-shot full -r > all.png        # every screen, to the standard output
+waldrich-shot                          # the window, with the recent screenshots
+waldrich-shot gui                      # choose an area
+waldrich-shot gui -d 3000 -p ~/Pictures  # after 3 seconds, saving there
+waldrich-shot gui -s -c                # copy as soon as the area is chosen
+waldrich-shot screen -n 0 -c           # copy the first screen
+waldrich-shot full -r > all.png        # every screen, to the standard output
 ```
 
-`vitro-shot --help` lists the rest.
+`waldrich-shot --help` lists the rest.
 
 ## How it is made
 

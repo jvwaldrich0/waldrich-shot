@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 pragma Singleton
 import QtQuick
-import VitroShot
+import WaldrichShot
 
 // What can be drawn, with the keys of Flameshot.
 QtObject {

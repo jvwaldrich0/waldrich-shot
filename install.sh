@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Build Vitro Shot and install it for the current user, or remove it.
+# Build Waldrich Screenshot and install it for the current user, or remove it.
 # Nothing is written outside of the home directory. For the whole system, use cmake --install.
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroShot
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Shot
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
 
 refresh() { # the menu and the icons, where these tools exist
@@ -14,16 +14,16 @@ refresh() { # the menu and the icons, where these tools exist
 }
 
 if [[ ${1:-} == --remove ]]; then
-    rm -f "$prefix/bin/vitro-shot" "$desktop" "$icon"
+    rm -f "$prefix/bin/waldrich-shot" "$desktop" "$icon"
     refresh
-    echo "Removed. The settings are still in ${XDG_CONFIG_HOME:-$HOME/.config}/vitro-shot"
+    echo "Removed. The settings are still in ${XDG_CONFIG_HOME:-$HOME/.config}/waldrich-shot"
     exit
 fi
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-shot > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-shot > /dev/null
 # install replaces the file instead of writing into it, so an open one goes on
-install -Dm755 "$build/vitro-shot" "$prefix/bin/vitro-shot"
+install -Dm755 "$build/waldrich-shot" "$prefix/bin/waldrich-shot"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
 refresh

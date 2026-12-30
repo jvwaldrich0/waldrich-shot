@@ -9,7 +9,7 @@ using namespace Qt::StringLiterals;
 
 static QSettings &file()
 {
-    static QSettings settings(QSettings::IniFormat, QSettings::UserScope, u"vitro-shot"_s, u"vitro-shot"_s);
+    static QSettings settings(QSettings::IniFormat, QSettings::UserScope, u"waldrich-shot"_s, u"waldrich-shot"_s);
     return settings;
 }
 

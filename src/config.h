@@ -3,7 +3,7 @@
 
 #include <QQmlPropertyMap>
 
-// What is kept in ~/.config/vitro-shot/vitro-shot.ini. Each value has its default.
+// What is kept in ~/.config/waldrich-shot/waldrich-shot.ini. Each value has its default.
 class Config : public QQmlPropertyMap
 {
     Q_OBJECT

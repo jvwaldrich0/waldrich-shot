@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.24)
-project(vitro-shot VERSION 0.1.0 LANGUAGES CXX)
+project(waldrich-shot VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(APP_ID io.github.jvwaldrich0.VitroShot)
+set(APP_ID lu.waldrich.Shot)
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS DBus Gui Quick LinguistTools Test)
 find_package(KF6WindowSystem REQUIRED)
@@ -15,26 +15,26 @@ add_compile_definitions(QT_NO_CAST_FROM_ASCII QT_NO_KEYWORDS APP_ID="${APP_ID}" 
 add_compile_options(-Wall -Wextra)
 
 file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
-qt_add_executable(vitro-shot src/main.cpp)
+qt_add_executable(waldrich-shot src/main.cpp)
 set_source_files_properties(qml/Theme.qml qml/Tools.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
-qt_add_qml_module(vitro-shot
-    URI VitroShot
+qt_add_qml_module(waldrich-shot
+    URI WaldrichShot
     SOURCES src/shape.h src/shape.cpp src/board.h src/board.cpp src/views.h src/views.cpp src/frame.h src/frame.cpp src/session.h src/session.cpp
         src/config.h src/config.cpp src/grab.h src/grab.cpp src/portal.h src/portal.cpp
     QML_FILES ${QML_FILES}
 )
-target_include_directories(vitro-shot PRIVATE src)
-target_link_libraries(vitro-shot PRIVATE Qt6::Quick Qt6::DBus KF6::WindowSystem)
-qt_add_resources(vitro-shot "names" PREFIX "/" BASE i18n FILES i18n/names.txt)
-qt_add_resources(vitro-shot "icon" PREFIX "/" BASE data FILES data/icon.svg)
-qt_add_translations(vitro-shot TS_FILES i18n/vitro-shot_pt.ts i18n/vitro-shot_es.ts RESOURCE_PREFIX /i18n)
+target_include_directories(waldrich-shot PRIVATE src)
+target_link_libraries(waldrich-shot PRIVATE Qt6::Quick Qt6::DBus KF6::WindowSystem)
+qt_add_resources(waldrich-shot "names" PREFIX "/" BASE i18n FILES i18n/names.txt)
+qt_add_resources(waldrich-shot "icon" PREFIX "/" BASE data FILES data/icon.svg)
+qt_add_translations(waldrich-shot TS_FILES i18n/waldrich-shot_pt.ts i18n/waldrich-shot_es.ts RESOURCE_PREFIX /i18n)
 
 # The name of the app in the language of whoever opens the menu.
 file(STRINGS i18n/names.txt lines ENCODING UTF-8)
 list(TRANSFORM lines REPLACE "^([^=]+)=(.*)$" "Name[\\1]=\\2")
 list(JOIN lines "\n" NAMES)
-configure_file(data/vitro-shot.desktop.in ${APP_ID}.desktop @ONLY)
-install(TARGETS vitro-shot)
+configure_file(data/waldrich-shot.desktop.in ${APP_ID}.desktop @ONLY)
+install(TARGETS waldrich-shot)
 install(FILES ${CMAKE_BINARY_DIR}/${APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME ${APP_ID}.svg)
 
