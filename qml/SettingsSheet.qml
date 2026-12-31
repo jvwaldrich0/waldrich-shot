@@ -7,7 +7,7 @@ Sheet {
     title: qsTr("Settings")
     glyph: "settings"
     light: true
-    cardWidth: 440
+    cardWidth: Theme.px(440)
     onAccepted: open = false
     function choose() {
         const folder = Session.askFolder();
@@ -17,14 +17,14 @@ Sheet {
 
     Item {
         width: parent.width
-        height: 40
+        height: Theme.px(40)
         TextBox {
-            width: parent.width - 48
+            width: parent.width - 8 - Theme.px(40)
             label: qsTr("Folder")
             text: config.folder
             onEdited: if (text.startsWith("/")) config.folder = text.length > 1 ? text.replace(/\/+$/, "") : text
         }
-        GlyphButton { anchors.right: parent.right; implicitWidth: 40; glyphSize: 19; glyph: "folder-open"; label: qsTr("Choose the folder"); onClicked: sheet.choose() }
+        GlyphButton { anchors.right: parent.right; implicitWidth: Theme.px(40); glyphSize: Theme.px(19); glyph: "folder-open"; label: qsTr("Choose the folder"); onClicked: sheet.choose() }
     }
     Column {
         width: parent.width
@@ -37,13 +37,13 @@ Sheet {
             text: { config.pattern; return Session.fileName() + "." + config.format; }
             textFormat: Text.PlainText
             color: Theme.dim
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
         }
     }
     Item {
         width: parent.width
-        height: 32
-        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Format"); color: Theme.text; font.pixelSize: 13 }
+        height: Theme.px(32)
+        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Format"); color: Theme.text; font.pixelSize: Theme.px(13) }
         Chips {
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
             options: [{ value: "png", label: "PNG" }, { value: "jpg", label: "JPG" }, { value: "webp", label: "WebP" }]
@@ -53,9 +53,9 @@ Sheet {
     }
     Item {
         width: parent.width
-        height: 32
-        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Darkness around the area"); color: Theme.text; font.pixelSize: 13 }
-        Slide { anchors { right: parent.right; verticalCenter: parent.verticalCenter } width: 140; label: qsTr("Darkness around the area"); from: 0.1; to: 0.85; value: config.dim; onMoved: value => config.dim = value }
+        height: Theme.px(32)
+        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Darkness around the area"); color: Theme.text; font.pixelSize: Theme.px(13) }
+        Slide { anchors { right: parent.right; verticalCenter: parent.verticalCenter } width: Theme.px(140); label: qsTr("Darkness around the area"); from: 0.1; to: 0.85; value: config.dim; onMoved: value => config.dim = value }
     }
     Toggle { width: parent.width; label: qsTr("Also save what is copied"); on: config.saveOnCopy; onToggled: on => config.saveOnCopy = on }
     Toggle { width: parent.width; label: qsTr("Show notifications"); on: config.notify; onToggled: on => config.notify = on }

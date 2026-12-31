@@ -61,12 +61,12 @@ Window {
     }
     Glass {
         stage: picture
-        visible: opacity > 0 && pin.width > 130 && pin.height > 56
+        visible: opacity > 0 && pin.width > row.width + 46 && pin.height > height + 20
         opacity: over.hovered ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 120 } }
+        Behavior on opacity { NumberAnimation { duration: 120 * Theme.pace } }
         anchors { right: parent.right; top: parent.top; margins: 8 }
         width: row.width + 8
-        height: 36
+        height: Theme.px(36)
         Row {
             id: row
             anchors.centerIn: parent

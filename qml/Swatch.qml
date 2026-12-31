@@ -9,7 +9,7 @@ Item {
     property bool near: area.containsMouse
     property alias mouse: area
     signal clicked
-    implicitWidth: 24
+    implicitWidth: Theme.px(24)
     implicitHeight: implicitWidth
     Accessible.role: Accessible.RadioButton
     Accessible.name: tint.toString()
@@ -33,7 +33,7 @@ Item {
         color: swatch.tint
         border.color: Theme.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.2)
         scale: swatch.near && !swatch.chosen ? 1.18 : 1
-        Behavior on scale { NumberAnimation { duration: 90 } }
+        Behavior on scale { NumberAnimation { duration: 90 * Theme.pace } }
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: swatch.clicked() }
 }

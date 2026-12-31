@@ -432,15 +432,15 @@ Window {
         stage: picture; lit: overlay.lit; dim: config.dim
         visible: overlay.lit.width > 0 && !overlay.bare
         width: numbers.implicitWidth + 22
-        height: 26
+        height: Theme.px(26)
         x: Math.max(8, Math.min(overlay.width - width - 8, overlay.lit.x))
-        y: overlay.lit.y >= 40 && !dock.above ? overlay.lit.y - 36 : overlay.lit.y + 10
+        y: overlay.lit.y >= 14 + height && !dock.above ? overlay.lit.y - 10 - height : overlay.lit.y + 10
         Text {
             id: numbers
             anchors.centerIn: parent
             text: Math.round(overlay.lit.width * overlay.board.ratio) + " × " + Math.round(overlay.lit.height * overlay.board.ratio)
             color: Theme.text
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             font.weight: Font.Medium
             font.features: ({ "tnum": 1 })
         }
@@ -502,7 +502,7 @@ Window {
     Item {
         id: dock
         readonly property int gap: 12
-        readonly property int whole: bar.height + 8 + 44
+        readonly property int whole: bar.height + 8 + options.height
         readonly property real under: overlay.area.y + overlay.area.height
         readonly property bool below: under + gap + whole <= overlay.height - 8
         readonly property bool above: !below && overlay.area.y - gap - whole >= 8
@@ -513,15 +513,15 @@ Window {
         y: below ? under + gap : above ? overlay.area.y - gap - height : Math.min(under, overlay.height) - gap - height
         visible: opacity > 0
         opacity: shown ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 130 } }
+        Behavior on opacity { NumberAnimation { duration: 130 * Theme.pace } }
 
         Glass {
             id: bar
             readonly property bool two: tools.implicitWidth + actions.implicitWidth + 39 > parent.width // rows, on narrow screens
             stage: picture; lit: overlay.lit; dim: config.dim
-            radius: two ? 24 : height / 2
+            radius: two ? 7 + Theme.px(17) : height / 2
             width: two ? Math.max(tools.implicitWidth, actions.implicitWidth) + 14 : parent.width
-            height: two ? 88 : 48
+            height: two ? 20 + 2 * Theme.px(34) : 14 + Theme.px(34)
             x: (parent.width - width) / 2
             y: dock.below ? 0 : parent.height - height
 
@@ -534,7 +534,7 @@ Window {
                     model: Tools.list
                     GlyphButton {
                         required property var modelData
-                        implicitWidth: 34
+                        implicitWidth: Theme.px(34)
                         glyph: modelData.kind === Tool.Box && config.filled && active ? "box" : modelData.glyph
                         label: modelData.name
                         key: modelData.key
@@ -547,17 +547,17 @@ Window {
             Rectangle {
                 visible: !bar.two
                 x: tools.x + tools.width + 12
-                y: 14
+                y: (parent.height - height) / 2
                 width: 1
-                height: 20
+                height: Theme.px(20)
                 color: Theme.line
             }
             Row {
                 id: actions
                 x: bar.two ? (bar.width - width) / 2 : bar.width - width - 7
-                y: bar.two ? 47 : 7
+                y: bar.two ? 13 + Theme.px(34) : 7
                 spacing: 2
-                component Act: GlyphButton { implicitWidth: 34; tipAbove: !dock.below }
+                component Act: GlyphButton { implicitWidth: Theme.px(34); tipAbove: !dock.below }
                 Act { glyph: "undo"; label: qsTr("Undo"); key: "Ctrl+Z"; enabled: overlay.board.canUndo; onClicked: overlay.board.undo() }
                 Act { glyph: "redo"; label: qsTr("Redo"); key: "Ctrl+Shift+Z"; enabled: overlay.board.canRedo; onClicked: overlay.board.redo() }
                 Act { glyph: "pin"; label: qsTr("Pin to the screen"); key: "Ctrl+P"; onClicked: overlay.run("pin") }
@@ -574,7 +574,7 @@ Window {
             stage: picture; lit: overlay.lit; dim: config.dim
             visible: overlay.kind >= 0 && (overlay.kind !== Tool.Invert || overlay.board.selected >= 0)
             width: choices.width + 24
-            height: 44
+            height: Theme.px(44)
             x: Math.max(0, (parent.width - width) / 2)
             y: dock.below ? bar.height + 8 : bar.y - 8 - height
             Row {
@@ -597,7 +597,7 @@ Window {
                     }
                     GlyphButton {
                         id: more
-                        implicitWidth: 26
+                        implicitWidth: Theme.px(26)
                         glyph: "palette"
                         label: qsTr("Another color")
                         tipAbove: !dock.below
@@ -605,7 +605,7 @@ Window {
                         onClicked: mixer.visible ? mixer.visible = false : mixer.show(overlay.look("color"))
                     }
                     GlyphButton {
-                        implicitWidth: 26
+                        implicitWidth: Theme.px(26)
                         glyph: "colorize"
                         label: qsTr("Color from the picture")
                         key: "G"
@@ -613,7 +613,7 @@ Window {
                         onClicked: overlay.picking = true
                     }
                 }
-                Rectangle { visible: Tools.colored(overlay.kind); anchors.verticalCenter: parent.verticalCenter; width: 1; height: 18; color: Theme.line }
+                Rectangle { visible: Tools.colored(overlay.kind); anchors.verticalCenter: parent.verticalCenter; width: 1; height: Theme.px(18); color: Theme.line }
                 Slide {
                     id: size
                     readonly property var range: Tools.sizes(overlay.kind)
@@ -630,11 +630,11 @@ Window {
                 Text {
                     visible: size.visible
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 22
+                    width: Theme.px(22)
                     horizontalAlignment: Text.AlignRight
                     text: Math.round(size.value)
                     color: Theme.dim
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                     font.features: ({ "tnum": 1 })
                 }
                 GlyphButton {
@@ -670,8 +670,8 @@ Window {
             id: mixer
             stage: picture; lit: overlay.lit; dim: config.dim
             visible: false
-            x: Math.max(0, Math.min(parent.width - width, options.x + 220 - width / 2))
-            y: dock.below && dock.y + dock.whole + 8 + height < overlay.height ? dock.whole + 8 : (dock.below ? 0 : options.y) - height - 8
+            x: Math.max(0, Math.min(parent.width - width, options.x + Theme.px(220) - width / 2))
+            y: Math.max(8 - dock.y, dock.below && dock.y + dock.whole + 8 + height < overlay.height ? dock.whole + 8 : (dock.below ? 0 : options.y) - height - 8)
             onPicked: value => overlay.restyle({ color: value })
             onSettled: overlay.board.settle()
             onDone: { visible = false; keys.forceActiveFocus(); }
@@ -683,12 +683,12 @@ Window {
     Item {
         id: ring
         property int near: -1
-        readonly property int reach: 58
+        readonly property int reach: Theme.px(58)
         visible: false
-        width: 168
-        height: 168
+        width: Theme.px(168)
+        height: width
         scale: visible ? 1 : 0.8
-        Behavior on scale { NumberAnimation { duration: 130; easing.type: Easing.OutBack } }
+        Behavior on scale { NumberAnimation { duration: 130 * Theme.pace; easing.type: Easing.OutBack } }
         function show(mx, my) {
             x = Math.max(4, Math.min(overlay.width - width - 4, mx - width / 2));
             y = Math.max(4, Math.min(overlay.height - height - 4, my - height / 2));
@@ -697,7 +697,7 @@ Window {
         }
         function aim(mx, my) {
             const dx = mx - x - width / 2, dy = my - y - height / 2, far = Math.hypot(dx, dy), count = Tools.colors.length;
-            near = far > 24 && far < 110 ? (Math.round((Math.atan2(dy, dx) / (2 * Math.PI) + 0.25) * count) + count) % count : -1;
+            near = far > Theme.px(24) && far < Theme.px(110) ? (Math.round((Math.atan2(dy, dx) / (2 * Math.PI) + 0.25) * count) + count) % count : -1;
         }
         function pick(mx, my) {
             aim(mx, my);
@@ -714,7 +714,7 @@ Window {
                 required property int index
                 readonly property real angle: (index / Tools.colors.length - 0.25) * 2 * Math.PI
                 enabled: false
-                implicitWidth: 36
+                implicitWidth: Theme.px(36)
                 tint: modelData
                 near: ring.near === index
                 chosen: Qt.colorEqual(tint, config.color)
@@ -724,9 +724,9 @@ Window {
         }
         Rectangle {
             anchors.centerIn: parent
-            width: 40
-            height: 40
-            radius: 20
+            width: Theme.px(40)
+            height: width
+            radius: width / 2
             color: ring.near >= 0 ? Tools.colors[ring.near] : config.color
             border.width: 2
             border.color: Qt.rgba(1, 1, 1, 0.3)
@@ -741,31 +741,31 @@ Window {
         visible: pointer.containsMouse && overlay.mine && (overlay.picking || overlay.action === "choose" || overlay.area.width <= 0) && !overlay.bare
         x: after ? pointer.mouseX + 24 : pointer.mouseX - 24 - width
         y: under ? pointer.mouseY + 24 : pointer.mouseY - 24 - height
-        width: 120
-        height: 152
+        width: loupe.width
+        height: loupe.height + 8 + Theme.px(24)
         Loupe {
             id: loupe
-            width: 120
-            height: 120
+            width: Theme.px(120)
+            height: width
             board: overlay.board
             point: Qt.point(pointer.mouseX, pointer.mouseY)
         }
-        Rectangle { anchors.fill: loupe; radius: 60; color: "transparent"; border.width: 2.5; border.color: overlay.picking ? overlay.board.colorAt(loupe.point) : Qt.rgba(1, 1, 1, 0.85) }
+        Rectangle { anchors.fill: loupe; radius: width / 2; color: "transparent"; border.width: 2.5; border.color: overlay.picking ? overlay.board.colorAt(loupe.point) : Qt.rgba(1, 1, 1, 0.85) }
         Glass {
             stage: picture; lit: overlay.lit; dim: config.dim
             anchors.horizontalCenter: loupe.horizontalCenter
-            y: 127
+            y: loupe.height + 7
             width: spot.width + 20
-            height: 24
+            height: Theme.px(24)
             Row {
                 id: spot
                 anchors.centerIn: parent
                 spacing: 6
-                Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 10; height: 10; radius: 5; color: overlay.board.colorAt(loupe.point); border.color: Theme.line }
+                Rectangle { anchors.verticalCenter: parent.verticalCenter; width: Theme.px(10); height: width; radius: width / 2; color: overlay.board.colorAt(loupe.point); border.color: Theme.line }
                 Text {
                     text: overlay.picking ? overlay.board.colorAt(loupe.point).toString() : Math.floor(pointer.mouseX * overlay.board.ratio) + ", " + Math.floor(pointer.mouseY * overlay.board.ratio)
                     color: Theme.text
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                     font.features: ({ "tnum": 1 })
                 }
             }
@@ -776,7 +776,8 @@ Window {
         stage: picture; lit: overlay.lit; dim: config.dim
         visible: config.hint && overlay.mine && overlay.area.width <= 0 && overlay.action === ""
         width: Math.min(hints.implicitWidth + 36, overlay.width - 32)
-        height: 42
+        height: Math.max(Theme.px(42), hints.height + 20)
+        radius: Theme.px(21)
         anchors.horizontalCenter: parent.horizontalCenter
         y: pointer.mouseY > overlay.height * 0.75 ? 60 : overlay.height - height - 72
         enabled: false
@@ -784,10 +785,11 @@ Window {
             id: hints
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width - 24)
-            elide: Text.ElideRight
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
             text: overlay.board.windows.length ? qsTr("Drag to choose an area  ·  Click for the window  ·  Enter for the whole screen  ·  Esc to leave") : qsTr("Drag to choose an area  ·  Click or Enter for the whole screen  ·  Esc to leave")
             color: Theme.text
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
         }
     }
 }

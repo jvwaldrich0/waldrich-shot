@@ -9,7 +9,7 @@ Window {
     id: window
     property bool settings: false
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool narrow: width < 620
+    readonly property bool narrow: width < Theme.px(620)
     readonly property int margin: narrow ? 16 : 24
     function address(path) { return "file://" + path.split("/").map(encodeURIComponent).join("/"); }
     function capture(command) {
@@ -25,8 +25,8 @@ Window {
     title: Qt.application.displayName
     width: 860
     height: 620
-    minimumWidth: 400
-    minimumHeight: 480
+    minimumWidth: Math.max(400, Theme.px(400))
+    minimumHeight: Math.max(480, Math.min(Theme.px(480), Screen.desktopAvailableHeight * 0.9))
     visible: true
     onClosing: Session.hold(-1)
     Component.onCompleted: { Session.hold(1); options.open = settings; }
@@ -53,17 +53,17 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48)
+            if (mouse.y < 20 + Theme.px(28))
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 3.5 + Theme.px(14); window: window }
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
-        y: 15
+        y: 9 + Theme.px(6)
         text: window.title
         color: Theme.text
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
         font.weight: Font.DemiBold
     }
     GlyphButton { anchors { right: parent.right; rightMargin: 14; top: parent.top; topMargin: 10 } glyph: "settings"; label: qsTr("Settings"); key: "Ctrl+,"; onClicked: options.open = true }
@@ -76,7 +76,7 @@ Window {
             { command: "screen", glyph: "screen", name: qsTr("Screen"), note: qsTr("Copies and saves it") }]
             .concat(Qt.application.screens.length > 1 ? [{ command: "full", glyph: "screens", name: qsTr("All screens"), note: qsTr("In a single picture") }] : [])
         x: window.margin
-        y: 58
+        y: 30 + Theme.px(28)
         width: parent.width - 2 * window.margin
         spacing: 12
         Repeater {
@@ -87,7 +87,7 @@ Window {
                 required property int index
                 readonly property bool main: index === 0
                 width: (modes.width - (modes.list.length - 1) * modes.spacing) / modes.list.length
-                height: window.narrow ? 104 : 92
+                height: Theme.px(window.narrow ? 104 : 92)
                 radius: 18
                 color: main ? (press.pressed ? Qt.darker(Theme.accent, 1.12) : press.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : press.pressed ? Theme.line : press.containsMouse ? Theme.hover : Theme.action
                 border.width: activeFocus ? 2 : main ? 0 : 1
@@ -102,19 +102,19 @@ Window {
                     id: badge
                     x: window.narrow ? 14 : 20
                     y: window.narrow ? 14 : (parent.height - height) / 2
-                    width: window.narrow ? 36 : 48
+                    width: Theme.px(window.narrow ? 36 : 48)
                     height: width
                     radius: window.narrow ? 11 : 14
-                    color: mode.main ? Qt.rgba(1, 1, 1, 0.2) : Qt.alpha(Theme.accent, 0.18)
-                    Glyph { anchors.centerIn: parent; name: mode.modelData.glyph; size: window.narrow ? 20 : 26; color: mode.main ? "#ffffff" : Theme.accent }
+                    color: mode.main ? Qt.alpha(Theme.accentText, 0.2) : Qt.alpha(Theme.accent, 0.18)
+                    Glyph { anchors.centerIn: parent; name: mode.modelData.glyph; size: Theme.px(window.narrow ? 20 : 26); color: mode.main ? Theme.accentText : Theme.accent }
                 }
                 Column {
                     x: window.narrow ? 14 : badge.x + badge.width + 14
-                    y: window.narrow ? 58 : (parent.height - height) / 2
+                    y: window.narrow ? 22 + badge.height : (parent.height - height) / 2
                     width: parent.width - x - 12
                     spacing: 2
-                    Text { width: parent.width; elide: Text.ElideRight; text: mode.modelData.name; color: mode.main ? "#ffffff" : Theme.text; font.pixelSize: window.narrow ? 14 : 16; font.weight: Font.DemiBold }
-                    Text { width: parent.width; elide: Text.ElideRight; text: mode.modelData.note; color: mode.main ? Qt.rgba(1, 1, 1, 0.8) : Theme.dim; font.pixelSize: window.narrow ? 11 : 12 }
+                    Text { width: parent.width; elide: Text.ElideRight; text: mode.modelData.name; color: mode.main ? Theme.accentText : Theme.text; font.pixelSize: Theme.px(window.narrow ? 14 : 16); font.weight: Font.DemiBold }
+                    Text { width: parent.width; elide: Text.ElideRight; text: mode.modelData.note; color: mode.main ? Qt.alpha(Theme.accentText, 0.8) : Theme.dim; font.pixelSize: Theme.px(window.narrow ? 11 : 12) }
                 }
                 MouseArea { id: press; anchors.fill: parent; hoverEnabled: true; onClicked: window.capture(mode.modelData.command) }
             }
@@ -125,8 +125,8 @@ Window {
         x: window.margin + 2
         y: modes.y + modes.height + 14
         spacing: 8
-        Glyph { anchors.verticalCenter: parent.verticalCenter; name: "timer"; size: 17; color: Theme.dim }
-        Text { visible: !window.narrow; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Wait"); color: Theme.dim; font.pixelSize: 12 }
+        Glyph { anchors.verticalCenter: parent.verticalCenter; name: "timer"; size: Theme.px(17); color: Theme.dim }
+        Text { visible: !window.narrow; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Wait"); color: Theme.dim; font.pixelSize: Theme.px(12) }
         Chips {
             anchors.verticalCenter: parent.verticalCenter
             options: [{ value: 0, label: qsTr("None") }, { value: 2000, label: qsTr("%1 s").arg(2) }, { value: 5000, label: qsTr("%1 s").arg(5) }, { value: 10000, label: qsTr("%1 s").arg(10) }]
@@ -142,7 +142,7 @@ Window {
         y: wait.y + wait.height + 20
         text: qsTr("Recent")
         color: Theme.text
-        font.pixelSize: 14
+        font.pixelSize: Theme.px(14)
         font.weight: Font.DemiBold
     }
     GlyphButton {
@@ -163,7 +163,7 @@ Window {
     }
     GridView {
         id: grid
-        readonly property int columns: Math.max(2, Math.floor(width / 190))
+        readonly property int columns: Math.max(2, Math.floor(width / Theme.px(190)))
         x: window.margin - 6
         y: heading.y + heading.height + 8
         width: parent.width - 2 * x
@@ -171,7 +171,7 @@ Window {
         bottomMargin: 14
         clip: true
         cellWidth: Math.floor(width / columns)
-        cellHeight: Math.round(cellWidth * 0.62) + 26
+        cellHeight: Math.round(cellWidth * 0.62) + 12 + Theme.px(14)
         model: files.there ? files : null
         boundsBehavior: Flickable.StopAtBounds
         delegate: Item {
@@ -187,7 +187,7 @@ Window {
                 x: 6
                 y: 4
                 width: parent.width - 12
-                height: parent.height - 34
+                height: parent.height - 20 - Theme.px(14)
                 radius: 12
                 color: Theme.action
                 clip: true
@@ -207,8 +207,8 @@ Window {
                     visible: over.hovered
                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 8 }
                     width: buttons.width + 8
-                    height: 34
-                    radius: 17
+                    height: Theme.px(34)
+                    radius: height / 2
                     color: Theme.dark ? Qt.rgba(0.08, 0.08, 0.09, 0.92) : Qt.rgba(1, 1, 1, 0.95)
                     border.color: Theme.line
                     Row {
@@ -227,7 +227,7 @@ Window {
                 horizontalAlignment: Text.AlignHCenter
                 text: Qt.formatDateTime(cell.fileModified, Qt.locale(), Locale.ShortFormat)
                 color: Theme.dim
-                font.pixelSize: 11
+                font.pixelSize: Theme.px(11)
             }
         }
     }
@@ -235,10 +235,10 @@ Window {
         visible: !files.there || files.status === FolderListModel.Ready && files.count === 0
         anchors.horizontalCenter: parent.horizontalCenter
         y: grid.y + (grid.height - height) / 2 - 10
-        width: Math.min(300, parent.width - 48)
+        width: Math.min(Theme.px(300), parent.width - 48)
         spacing: 8
-        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "image"; size: 44; color: Theme.faint }
-        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: qsTr("The screenshots that you save are shown here"); color: Theme.dim; font.pixelSize: 13 }
+        Glyph { anchors.horizontalCenter: parent.horizontalCenter; name: "image"; size: Theme.px(44); color: Theme.faint }
+        Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: qsTr("The screenshots that you save are shown here"); color: Theme.dim; font.pixelSize: Theme.px(13) }
     }
 
     SettingsSheet { id: options }

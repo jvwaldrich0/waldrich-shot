@@ -12,8 +12,8 @@ Item {
     signal moved(real value)
     signal settled
     readonly property real part: Math.pow(Math.max(0, Math.min(1, (value - from) / (to - from))), 1 / curve)
-    implicitWidth: 120
-    implicitHeight: 28
+    implicitWidth: Theme.px(120)
+    implicitHeight: Theme.px(28)
     Accessible.role: Accessible.Slider
     Accessible.name: label
 
@@ -28,13 +28,13 @@ Item {
         id: knob
         x: slide.part * (slide.width - width)
         anchors.verticalCenter: parent.verticalCenter
-        width: 16
-        height: 16
-        radius: 8
+        width: Theme.px(16)
+        height: width
+        radius: width / 2
         color: "#ffffff"
         border.color: Qt.rgba(0, 0, 0, 0.18)
         scale: area.pressed ? 1.12 : 1
-        Behavior on scale { NumberAnimation { duration: 90 } }
+        Behavior on scale { NumberAnimation { duration: 90 * Theme.pace } }
     }
     MouseArea {
         id: area

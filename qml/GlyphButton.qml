@@ -13,7 +13,7 @@ Item {
     property real glyphSize: Math.round(implicitWidth * 0.58)
     signal clicked
     opacity: enabled ? 1 : 0.32
-    implicitWidth: 28
+    implicitWidth: Theme.px(28)
     implicitHeight: implicitWidth
     Accessible.role: Accessible.Button
     Accessible.name: label
@@ -25,13 +25,13 @@ Item {
         color: button.primary ? (area.pressed ? Qt.darker(Theme.accent, 1.15) : area.containsMouse ? Qt.lighter(Theme.accent, 1.1) : Theme.accent)
             : button.active ? Qt.alpha(Theme.accent, 0.3)
             : area.containsMouse ? (button.danger ? Qt.alpha(Theme.danger, 0.2) : area.pressed ? Theme.line : Theme.hover) : "transparent"
-        Behavior on color { ColorAnimation { duration: 90 } }
+        Behavior on color { ColorAnimation { duration: 90 * Theme.pace } }
     }
     Glyph {
         anchors.centerIn: parent
         name: button.glyph
         size: button.glyphSize
-        color: button.primary ? "#ffffff" : button.active ? (Theme.dark ? Qt.lighter(Theme.accent, 1.35) : Theme.accent)
+        color: button.primary ? Theme.accentText : button.active ? (Theme.dark ? Qt.lighter(Theme.accent, 1.35) : Theme.accent)
             : button.danger && area.containsMouse ? Theme.danger : area.containsMouse ? Theme.text : Qt.alpha(Theme.text, 0.78)
         scale: area.pressed ? 0.9 : 1
     }

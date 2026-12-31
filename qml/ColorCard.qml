@@ -11,8 +11,8 @@ Glass {
     signal picked(color value)
     signal settled
     signal done
-    width: 224
-    height: 212
+    width: Theme.px(224)
+    height: code.y + code.height + 14
     radius: 18
 
     function show(color) {
@@ -35,7 +35,7 @@ Glass {
         x: 14
         y: 14
         width: parent.width - 28
-        height: 112
+        height: Theme.px(112)
         radius: 10
         gradient: Gradient {
             orientation: Gradient.Horizontal
@@ -51,11 +51,11 @@ Glass {
             }
         }
         Rectangle {
-            x: card.strength * parent.width - 7
-            y: (1 - card.light) * parent.height - 7
-            width: 14
-            height: 14
-            radius: 7
+            x: card.strength * parent.width - width / 2
+            y: (1 - card.light) * parent.height - height / 2
+            width: Theme.px(14)
+            height: width
+            radius: width / 2
             color: card.value
             border.width: 2
             border.color: "#ffffff"
@@ -75,10 +75,10 @@ Glass {
     Rectangle {
         id: strip
         x: 14
-        y: 138
+        y: field.y + field.height + 12
         width: parent.width - 28
-        height: 14
-        radius: 7
+        height: Theme.px(14)
+        radius: height / 2
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0; color: "#ff0000" }
@@ -90,11 +90,11 @@ Glass {
             GradientStop { position: 1; color: "#ff0000" }
         }
         Rectangle {
-            x: card.hue * parent.width - 8
-            y: -1
-            width: 16
-            height: 16
-            radius: 8
+            x: card.hue * parent.width - width / 2
+            y: (parent.height - height) / 2
+            width: Theme.px(16)
+            height: width
+            radius: width / 2
             color: Qt.hsva(card.hue, 1, 1, 1)
             border.width: 2
             border.color: "#ffffff"
@@ -114,9 +114,9 @@ Glass {
     TextBox {
         id: code
         x: 14
-        y: 164
+        y: strip.y + strip.height + 12
         width: parent.width - 28
-        height: 34
+        height: Theme.px(34)
         label: qsTr("Code")
         onEdited: {
             const typed = text.startsWith("#") ? text : "#" + text;

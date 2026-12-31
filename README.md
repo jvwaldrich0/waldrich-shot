@@ -28,10 +28,10 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Cal
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig 6, KWindowSystem 6, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-tools kwindowsystem
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-tools kconfig kwindowsystem
 git clone https://github.com/jvwaldrich0/waldrich-shot
 cd waldrich-shot
 ./install.sh
